@@ -432,15 +432,26 @@ fieldset{border:0;margin:0;padding:0}
 </section>
 
 <style>
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float{isolation:isolate;position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 @media(max-width:820px){.wa-float{display:none}}
+.bub{position:fixed;right:18px;bottom:90px;z-index:34;width:min(300px,calc(100vw - 36px));background:#fff;color:#2f2420;border-radius:18px;padding:14px 38px 14px 14px;box-shadow:0 14px 40px rgba(0,0,0,.18);display:flex;gap:12px;align-items:center;text-decoration:none;opacity:0;transform:translateY(12px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.bub.show{opacity:1;transform:none;pointer-events:auto}
+.bub::after{content:"";position:absolute;right:24px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.bub img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--gold);flex:none}
+.bub b{display:block;font-size:14px}.bub span{font-size:15px;line-height:1.35}.bub em{display:block;font-style:normal;font-size:13px;color:var(--wa);font-weight:600;margin-top:4px}
+.bub-x{position:fixed;z-index:36;right:24px;bottom:calc(90px + var(--bh,80px) - 30px);width:30px;height:30px;border:0;background:none;font-size:20px;color:#8a7a70;cursor:pointer;display:none}
+.bub.show+.bub-x{display:block}
+.wa-float.ping::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:ping 1.6s ease-out 3;z-index:-1}
+@keyframes ping{to{transform:scale(1.7);opacity:0}}
+@media(max-width:820px){.bub{bottom:76px;right:10px}.bub::after{right:22px}.bub-x{right:14px;bottom:calc(76px + var(--bh,80px) - 30px)}}
 .ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:45;max-width:560px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 14px 40px rgba(0,0,0,.2);font-size:15px}
 .ck p{margin:0 0 12px}.ck .row{display:flex;gap:10px}.ck .btn{flex:1;min-height:46px}
 .ck .btn-line{color:var(--ink)}
 </style>
 <a class="wa-float" href="https://wa.me/573106053292?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20dise%C3%B1o%20de%20sonrisa%20y%20quiero%20agendar%20una%20valoraci%C3%B3n" aria-label="Escribir por WhatsApp" data-ev="whatsapp_flotante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
+<a class="bub" id="bub" href="https://wa.me/573106053292?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20dise%C3%B1o%20de%20sonrisa%20y%20quiero%20que%20me%20asesoren" data-ev="whatsapp_burbuja" aria-live="polite"><img src="assets/img/dra-avatar.webp" alt="" width="46" height="46"><span><b>Dra. Jessica Vera</b>Hola, ¿tienes dudas sobre tu sonrisa? Escríbenos y te asesoramos.<em>Responder por WhatsApp →</em></span></a><button class="bub-x" id="bubx" type="button" aria-label="Cerrar mensaje">×</button>
 <div class="mbar" id="mbar"><a class="btn btn-dark" href="#valoracion" data-ev="cta_barra">Agenda tu cita</a><a class="btn wa" href="https://wa.me/573106053292?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20dise%C3%B1o%20de%20sonrisa%20y%20quiero%20agendar%20una%20cita" aria-label="Escribir por WhatsApp" data-ev="whatsapp_barra"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a></div>
 <div class="ck" id="ck" hidden role="dialog" aria-label="Aviso de cookies">
   <p>Usamos cookies para que el sitio funcione y, si aceptas, para medir las visitas y nuestros anuncios (Google Analytics y Meta). Más información en nuestra <a href="https://www.drajessicavera.com/politica-de-privacidad/">Política de tratamiento de datos</a>.</p>
@@ -510,6 +521,19 @@ let inQuiz=false,pastHero=false;
 const upd=()=>mbar.classList.toggle('show',pastHero&&!inQuiz);
 new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(heroEl);
 new IntersectionObserver(([e])=>{inQuiz=e.isIntersecting;upd()}).observe(quizEl);
+
+
+/* ===== Mensaje de WhatsApp ===== */
+{const b=document.getElementById('bub'),x=document.getElementById('bubx'),f=document.querySelector('.wa-float');
+let closed=false;try{closed=sessionStorage.getItem('bub_x')==='1'}catch(e){}
+const show=()=>{if(closed||!ck.hidden)return;b.style.setProperty('--bh',b.offsetHeight+'px');x.style.setProperty('--bh',b.offsetHeight+'px');b.classList.add('show');f&&f.classList.add('ping')};
+const hide=()=>{b.classList.remove('show')};
+setTimeout(show,6000);
+let t2=setInterval(()=>{if(ck.hidden&&!b.classList.contains('show')&&!closed&&window.scrollY>600){show();clearInterval(t2)}},1500);
+x.addEventListener('click',()=>{closed=true;hide();try{sessionStorage.setItem('bub_x','1')}catch(e){}});
+b.addEventListener('click',()=>{closed=true;setTimeout(hide,300)});
+document.getElementById('valoracion')&&new IntersectionObserver(([e])=>{if(e.isIntersecting)hide()}).observe(document.getElementById('valoracion'));
+}
 
 /* ===== Antes / después ===== */
 const ba=document.getElementById('ba'),rg=ba.querySelector('input');
